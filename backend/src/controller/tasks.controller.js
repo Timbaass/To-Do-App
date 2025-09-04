@@ -37,3 +37,26 @@ export const deleteTask = async (req, res, next) => {
         next(error)
     }
 }
+
+export const updateTask = async (req, res, next) => {
+    const id = req.params.id
+    const {content, completed} = req.body || {}
+
+    try {
+        const task = await Task.findById(id)
+        if (!task) return res.status(404).send({error: "Could not found task."})
+
+        const newTask = {
+            content: content ? content : task.content,
+            completed: completed !== null ? completed : task.completed
+        }
+        
+        const savedTask = await Task.findByIdAndUpdate(id, newTask, {new: true, runValidators: true})
+
+        if(!savedTask) return res.status(404).send({error: "Could not found"})
+
+        res.status(200).json(savedTask)
+    } catch (error) {
+        next(error)
+    }
+}

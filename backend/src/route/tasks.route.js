@@ -1,11 +1,13 @@
 import express from 'express'
-import { addTask, addTask, deleteTask } from '../controller/tasks.controller.js'
+import { getTasks, addTask, deleteTask, updateTask } from '../controller/tasks.controller.js'
 
 const router = express.Router()
 
 router.get('/', getTasks)
 
 router.post('/', addTask)
+
+router.put('/:id', updateTask)
 
 router.delete('/:id', deleteTask)
 
