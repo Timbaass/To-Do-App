@@ -31,8 +31,27 @@ export const signup = async (req, res, next) => {
 }
 
 export const login = async (req, res, next) => {
+    const { username, password } = req.body;
 
-}
+    if (!username || !password) {
+        return res.status(400).send({ error: "Username and password must be filled." });
+    }
+
+    try {
+        const user = await User.findOne({ username });
+
+        if (!user) return res.status(400).send({ error: "Password or username is not correct" })
+
+        const correctPassword = await bcrypt.compare(password, user.passwordHash);
+
+        if (!correctPassword) return res.status(400).send({ error: "Password or username is not correct" })
+
+        res.status(200).json(user);
+    } catch (error) {
+        next(error);
+    }
+};
+
 
 export const logout = async (req, res, next) => {
 
