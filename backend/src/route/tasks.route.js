@@ -1,14 +1,15 @@
 import express from 'express'
 import { getTasks, addTask, deleteTask, updateTask } from '../controller/tasks.controller.js'
+import { authRoute } from '../lib/authRoute.js'
 
 const router = express.Router()
 
-router.get('/', getTasks)
+router.get('/', authRoute, getTasks)
 
-router.post('/', addTask)
+router.post('/', authRoute, addTask)
 
-router.put('/:id', updateTask)
+router.put('/:id', authRoute, updateTask)
 
-router.delete('/:id', deleteTask)
+router.delete('/:id', authRoute, deleteTask)
 
 export default router

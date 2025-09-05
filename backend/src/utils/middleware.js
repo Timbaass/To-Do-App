@@ -1,6 +1,4 @@
 export const errorHandler = (err, req, res, next) => {
-  console.error(err.message)
-
   if (err.name === "CastError") {
     return res.status(400).json({ error: "Malformed ID" })
   }
@@ -13,5 +11,5 @@ export const errorHandler = (err, req, res, next) => {
     return res.status(500).json({ error: "Database error" })
   }
 
-  res.status(500).json({ error: "Internal Server Error" })
+  res.status(500).json({ error: "Internal Server Error" + err.message})
 }
