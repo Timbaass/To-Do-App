@@ -6,6 +6,10 @@ const taskSchema = mongoose.Schema({
     },
     completed: {
         type: Boolean
+    },
+    userId: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'User'
     }
 })
 

@@ -2,7 +2,7 @@ import Task from '../models/task.model.js'
 
 export const getTasks = async (req, res, next) => {
     try {
-        const tasks = await Task.find({})
+        const tasks = await Task.find({ userId: req.userId })
         res.status(200).json(tasks)
     } catch (error) {
         next(error)
@@ -11,11 +11,12 @@ export const getTasks = async (req, res, next) => {
 
 export const addTask = async (req, res, next) => {
     let {content, completed} = req.body
+    const userId = req.userId
 
     if(!content) return res.status(400).send({error: "content must be filled."})
     if(completed == null) completed = false
 
-    const newTask = new Task({content, completed})
+    const newTask = new Task({content, completed, userId})
     try {
         const task = await newTask.save()
         res.status(201).json(task)
