@@ -1,8 +1,9 @@
 import TaskList from '../components/TaskList'
 import TaskInput from '../components/TaskInput'
 import { useState } from 'react'
+import Header from '../components/Header'
 
-const HomePage = () => {
+const HomePage = ({setIsLoggedIn}) => {
     const [task, setTask] = useState("")
     const [tasks, setTasks] = useState([])
 
@@ -13,6 +14,7 @@ const HomePage = () => {
 
     return (
         <div id='Container'>
+            <Header setIsLoggedIn={setIsLoggedIn}/>
             <TaskInput handleTask = {handleTask} task = {task} setTask = {setTask}/>
             <TaskList tasks={tasks}/>
         </div>
