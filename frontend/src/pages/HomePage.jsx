@@ -1,15 +1,36 @@
 import TaskList from '../components/TaskList'
 import TaskInput from '../components/TaskInput'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import Header from '../components/Header'
+import taskService from '../services/taskService'
 
 const HomePage = ({setIsLoggedIn}) => {
     const [task, setTask] = useState("")
     const [tasks, setTasks] = useState([])
 
-    const handleTask = (e) => {
+    useEffect(() => {
+        const fetchTasks = async () => {
+            try {
+                const data = await taskService.getTasks()
+                setTasks(data)
+            } catch (error) {
+                console.error(err)
+            }
+        }
+        fetchTasks()
+    }, [])
+
+    const handleTask = async (e) => {
         e.preventDefault()
-        task && setTasks([...tasks, task]) || tasks && setTask('')
+        if(!task.trim()) return
+
+        try {
+            const newTask = await taskService.addTask({content: task})
+            setTasks([...tasks, newTask])
+            setTask('')
+        } catch (error) {
+            console.error(err)
+        }
     }
 
     return (

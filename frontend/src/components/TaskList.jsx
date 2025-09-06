@@ -2,7 +2,7 @@ const TaskList = ({ tasks }) => {
     return (
         <div id='tasks-section'>
             <ul>
-            {tasks.map((content, index) => <li key={index}>{content}</li>)}
+            {tasks.map((task, index) => <li key={index}>{task.content}</li>)}
             </ul>
         </div>
     )
