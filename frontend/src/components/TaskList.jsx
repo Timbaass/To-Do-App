@@ -1,8 +1,18 @@
-const TaskList = ({ tasks }) => {
+import taskService from '../services/taskService'
+
+const TaskList = ({ tasks, setTasks}) => {
+    const removeTask = async (id) => {
+        try {
+            await taskService.deleteTask(id)
+            setTasks(tasks.filter(task => task.id !== id))
+        } catch (err) {
+            console.error(err)
+        }
+    }
     return (
         <div id='tasks-section'>
             <ul>
-            {tasks.map((task, index) => <li key={index}>{task.content}</li>)}
+            {tasks.map(task => <li key={task.id}>{task.content} <button onClick={() => removeTask(task.id)}>Delete</button></li>)}
             </ul>
         </div>
     )

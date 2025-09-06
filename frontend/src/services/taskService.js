@@ -11,4 +11,9 @@ const addTask = async (credentials) => {
     return response.data
 }
 
-export default { getTasks, addTask }
+const deleteTask = async (id) => {
+    const response = await axios.delete(baseUrl + `/${id}`)
+    return response.status
+}
+
+export default { getTasks, addTask, deleteTask }
