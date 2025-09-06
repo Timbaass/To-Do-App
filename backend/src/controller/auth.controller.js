@@ -67,3 +67,11 @@ export const logout = async (req, res, next) => {
         next(error)
     }
 }
+
+export const checkAuth = async (req, res, next) => {
+    try {
+        res.status(200).json(req.userId)
+    } catch (error) {
+        next(error)
+    }
+}
