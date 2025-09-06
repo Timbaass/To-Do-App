@@ -1,21 +1,13 @@
 import { useState } from 'react'
-import TaskList from './components/TaskList'
-import TaskInput from './components/TaskInput'
+import HomePage from './pages/HomePage'
+import {Routes, Route, Navigate} from 'react-router-dom'
 
 function App() {
-  const [task, setTask] = useState("")
-  const [tasks, setTasks] = useState([])
-
-  const handleTask = (e) => {
-    e.preventDefault()
-    task && setTasks([...tasks, task]) || tasks && setTask('')
-  }
-
+  
   return (
-    <div id='Container'>
-      <TaskInput handleTask = {handleTask} task = {task} setTask = {setTask}/>
-      <TaskList tasks={tasks}/>
-    </div>
+      <Routes>
+        <Route path='/' element={<HomePage/>}/>
+      </Routes>
   )
 }
 
