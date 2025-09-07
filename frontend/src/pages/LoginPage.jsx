@@ -17,21 +17,18 @@ const LoginPage = ({setIsLoggedIn}) => {
     }
 
     return(
-        <div id="login-section">
+        <div className="login-signup-page">
             <form onSubmit={handleLogin}>
                 <div>
-                    <label>Username:</label>
-                    <input type="text" value={formData.username} onChange={e => setFormData({...formData, username: e.target.value})}/>
+                    <input type="text" placeholder="Username" value={formData.username} onChange={e => setFormData({...formData, username: e.target.value})}/>
                 </div>
                 
                 <div>
-                    <label>Password:</label>
-                    <input type="text" value={formData.password} onChange={e => setFormData({...formData, password: e.target.value})}/>
+                    <input type="password" placeholder="Password" value={formData.password} onChange={e => setFormData({...formData, password: e.target.value})}/>
                 </div>
                 
                 <button type="submit">Login</button>
-                <div>Don't have an account?</div>
-                <Link to = '/signup'>Sign Up</Link>
+                <Link to = '/signup'>Don't have an account?</Link>
             </form>
         </div>
     )

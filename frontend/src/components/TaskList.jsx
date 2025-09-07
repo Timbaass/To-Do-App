@@ -12,7 +12,12 @@ const TaskList = ({ tasks, setTasks}) => {
     return (
         <div id='tasks-section'>
             <ul>
-            {tasks.map(task => <li key={task.id}>{task.content} <button onClick={() => removeTask(task.id)}>Delete</button></li>)}
+                {tasks.map(task => (
+                    <li key={task.id}>
+                    <span className="task-content" title={task.content}>{task.content}</span>
+                    <button onClick={() => removeTask(task.id)}>Delete</button>
+                    </li>
+                ))}
             </ul>
         </div>
     )

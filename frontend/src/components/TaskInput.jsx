@@ -1,9 +1,9 @@
 const TaskInput = ({ handleTask, task, setTask }) => {
     return (
-        <div id='input-section'>
+        <div id='task-input'>
             <form onSubmit={handleTask}>
-                <label>Task</label>
                 <input
+                placeholder="Add your task"
                 type="text"
                 value={task}
                 onChange={({target}) => setTask(target.value)} />

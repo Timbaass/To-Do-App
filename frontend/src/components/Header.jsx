@@ -8,22 +8,8 @@ const Header = ({setIsLoggedIn}) => {
         .catch(err => console.error(err))
     }
     return(
-        <header style={{
-        display: "flex",
-        justifyContent: "flex-end",
-        alignItems: "center",
-        padding: "1rem",
-        backgroundColor: "#f5f5f5",
-        borderBottom: "1px solid #ddd"
-        }}>
-        <button style={{
-            padding: "0.5rem 1rem",
-            backgroundColor: "#e63946",
-            color: "white",
-            border: "none",
-            borderRadius: "6px",
-            cursor: "pointer"
-        }} onClick={handleLogout}>
+        <header>
+        <button onClick={handleLogout}>
             Logout
         </button>
         </header>

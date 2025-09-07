@@ -1,0 +1,206 @@
+body {
+  background: #e1ded8; /* biraz daha yumuşak krem */
+  font-family: 'Inter', sans-serif;
+  margin: 0;
+  padding: 0;
+  color: #121212;
+}
+
+/* Header */
+header {
+  background: #1a1a1a; /* siyah yerine koyu antrasit */
+  color: #fff;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 16px 24px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+header h1 {
+  font-size: 1.6rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+header button {
+  background: #f5f5f5;
+  color: #1a1a1a;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 24px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+header button:hover {
+  background: #e0e0e0;
+}
+
+/* Task Input */
+#task-input {
+  display: flex;
+  margin: 30px auto;
+  max-width: 600px;
+  width: 100%;
+}
+
+#task-input input {
+  flex: 1;
+  padding: 14px 16px;
+  border: none;
+  border-radius: 12px 0 0 12px;
+  background: #fdfdfd; /* daha yumuşak beyaz */
+  font-size: 1rem;
+  outline: none;
+  color: #124982;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  width: 498px;
+}
+
+#task-input button {
+  padding: 14px 22px;
+  border: none;
+  border-radius: 0 12px 12px 0;
+  background: #242424; /* koyu gri, siyah yerine daha modern */
+  color: #f5f5f5;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  height: 46.4px;
+}
+
+#task-input button:hover {
+  background: #3a3a3a;
+}
+
+/* Task List */
+#tasks-section ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 auto;
+  max-width: 600px;
+}
+
+#tasks-section li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px; /* li içi boşluk */
+  background: #fff;
+  color: #121212;
+  margin: 12px 0;
+  padding: 16px 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#tasks-section li span.task-content {
+  flex: 1 1 0;           /* esnek alan, button sabit */
+  min-width: 0;           /* overflow çalışması için gerekli */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#tasks-section li button {
+  flex-shrink: 0; /* buton küçülmesin */
+}
+
+#tasks-section li:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+}
+
+#tasks-section button {
+  background: #ff4f5a; /* kırmızı yerine biraz daha yumuşak modern kırmızı */
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 14px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+#tasks-section button:hover {
+  background: #e03e4d;
+}
+
+/* Empty state */
+.empty {
+  text-align: center;
+  margin-top: 40px;
+  color: #555;
+  font-style: italic;
+  font-size: 1rem;
+}
+
+.login-signup-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: #e1ded8; /* arka plan */
+  font-family: 'Inter', sans-serif;
+}
+
+.login-signup-page form {
+  background: #fff;
+  padding: 40px 32px;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  width: 100%;
+  max-width: 400px; /* form genişliği */
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: center;
+}
+
+.login-signup-page input,
+.login-signup-page button {
+  width: 100%; /* input ve button aynı genişlikte */
+  box-sizing: border-box;
+}
+
+.login-signup-page input {
+  padding: 12px 14px;
+  border: 1px solid #ccc;
+  border-radius: 12px;
+  outline: none;
+  font-size: 1rem;
+  width: 400px;
+}
+
+.login-signup-page button {
+  padding: 12px 14px;
+  border: none;
+  border-radius: 12px;
+  background: #121212;
+  color: #f5f5f5;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.login-signup-page input:focus {
+  border-color: #121212;
+  box-shadow: 0 0 0 2px rgba(18,73,130,0.2);
+}
+
+.login-signup-page button:hover {
+  background: #333;
+}
+
+.login-signup-page a {
+  text-decoration: none;
+  color: #124982;
+  font-weight: 500;
+}
+
+.login-signup-page a:hover {
+  color: #0b2e6f;
+}
