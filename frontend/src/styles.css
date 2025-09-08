@@ -105,6 +105,26 @@ header button:hover {
   text-overflow: ellipsis;
 }
 
+#tasks-section li input.task-content {
+  flex: 1 1 0;            /* esnek alan, button sabit */
+  min-width: 0;           /* overflow çalışması için gerekli */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 10px 14px;
+  border-radius: 50px;    /* yuvarlatılmış modern görünüm */
+  border: 1px solid #e0e0e0; /* ince gri modern border */
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05); /* hafif gölge */
+  outline: none;          /* focus border kalksın */
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#tasks-section li input.task-content:focus {
+  border-color: #bdbdbd; /* odaklanınca biraz daha koyu */
+  box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+}
+
+
 #tasks-section li button {
   flex-shrink: 0; /* buton küçülmesin */
 }
@@ -114,7 +134,7 @@ header button:hover {
   box-shadow: 0 4px 10px rgba(0,0,0,0.12);
 }
 
-#tasks-section button {
+#tasks-section #del-button {
   background: #ff4f5a; /* kırmızı yerine biraz daha yumuşak modern kırmızı */
   color: #fff;
   border: none;
@@ -126,7 +146,22 @@ header button:hover {
   transition: all 0.3s ease;
 }
 
-#tasks-section button:hover {
+#tasks-section #change-button{
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 14px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+#tasks-section #change-button:hover{
+  background: gray;
+}
+
+#tasks-section #del-button:hover {
   background: #e03e4d;
 }
 
