@@ -1,6 +1,11 @@
 import axios from 'axios'
 const baseUrl = '/api/tasks'
 
+const getTask = async (id) => {
+    const response = await axios.get(baseUrl + `/${id}`)
+    return response.data
+}
+
 const getTasks = async () => {
     const response = await axios.get(baseUrl)
     return response.data
@@ -16,4 +21,9 @@ const deleteTask = async (id) => {
     return response.status
 }
 
-export default { getTasks, addTask, deleteTask }
+const changeTask = async (id, credentials) => {
+    const response = await axios.put(baseUrl + `/${id}`, credentials)
+    return response.data
+}
+
+export default { getTasks, addTask, deleteTask, changeTask, getTask }

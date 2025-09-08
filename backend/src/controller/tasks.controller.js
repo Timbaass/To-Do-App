@@ -1,5 +1,16 @@
 import Task from '../models/task.model.js'
 
+export const getTask = async (req, res, next) => {
+    const id = req.params.id
+    try {
+        const task = await Task.findById(id)
+        if (!task) return res.status(404).send({error: "Could not found"})
+        res.status(200).json(task)
+    } catch (error) {
+        next(error)
+    }
+}
+
 export const getTasks = async (req, res, next) => {
     try {
         const tasks = await Task.find({ userId: req.userId })
