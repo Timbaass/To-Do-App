@@ -239,3 +239,17 @@ header button:hover {
 .login-signup-page a:hover {
   color: #0b2e6f;
 }
+
+.spinner {
+  border: 3px solid rgba(255,255,255,0.3);
+  border-left-color: white;
+  border-radius: 50%;
+  width: 10px;
+  height: 10px;
+  animation: spin 1s linear infinite;
+  text-align: center;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}

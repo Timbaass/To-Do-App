@@ -26,4 +26,9 @@ const changeTask = async (id, credentials) => {
     return response.data
 }
 
-export default { getTasks, addTask, deleteTask, changeTask, getTask }
+const suggestTask = async (credentials) => {
+    const response = await axios.post(baseUrl + '/ai', credentials)
+    return response.data
+}
+
+export default { getTasks, addTask, deleteTask, changeTask, getTask, suggestTask }

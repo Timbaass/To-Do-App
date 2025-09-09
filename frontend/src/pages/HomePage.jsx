@@ -36,7 +36,7 @@ const HomePage = ({setIsLoggedIn}) => {
     return (
         <div id='Container'>
             <Header setIsLoggedIn={setIsLoggedIn}/>
-            <TaskInput handleTask = {handleTask} task = {task} setTask = {setTask}/>
+            <TaskInput handleTask = {handleTask} task = {task} setTask = {setTask} tasks={tasks} setTasks={setTasks}/>
             <TaskList tasks={tasks} setTasks = {setTasks}/>
         </div>
     )
