@@ -1,6 +1,5 @@
 import taskService from "../services/taskService"
 import { useState } from "react"
-import Spinner from "./Spinner"
 
 const TaskInput = ({ handleTask, task, setTask, tasks, setTasks }) => {
     const [isGenerating, setIsGenerating] = useState(false)
