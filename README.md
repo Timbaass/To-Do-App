@@ -7,6 +7,8 @@ A Smart To-do App enabling users to securely manage tasks with JWT-based authent
 Check out the live version of the app here:  
 👉 [Smart To-do App Demo](https://to-do-app-1emv.onrender.com/)
 
+<img width="1907" height="847" alt="image" src="https://github.com/user-attachments/assets/a8117cb3-a846-46f8-97c5-0930b8be64c6" />
+
 ## ✨ Features
 
 - **User Authentication & Authorization**: Secure login and signup using JWT and password hashing with bcrypt.
@@ -51,4 +53,5 @@ npm run start
 
 - **Name:** Timbaass  
 - **GitHub:** [@Timbaass](https://github.com/Timbaass)  
+
 
