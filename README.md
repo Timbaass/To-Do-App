@@ -38,7 +38,7 @@ git clone https://github.com/Timbaass/To-Do-App.git
 
 ### 2.Set up the Backend and Frontend
 ```bash
-cd To-Do_App
+cd To-Do-App
 ```
 ```bash
 npm run build
@@ -53,5 +53,6 @@ npm run start
 
 - **Name:** Timbaass  
 - **GitHub:** [@Timbaass](https://github.com/Timbaass)  
+
 
 
