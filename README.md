@@ -1,4 +1,4 @@
-#📝 Smart To-do App
+# 📝 Smart To-do App
 
 A Smart To-do App enabling users to securely manage tasks with JWT-based authentication. Users can create, edit, delete, and get AI-powered task suggestions, with data stored in MongoDB and served through an Express API. The frontend is built with React, HTML, and CSS, providing a responsive and user-friendly interface.
 
@@ -51,3 +51,4 @@ npm run start
 
 - **Name:** Timbaass  
 - **GitHub:** [@Timbaass](https://github.com/Timbaass)  
+
