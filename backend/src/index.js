@@ -14,17 +14,21 @@ const app = express()
 app.use(express.json())
 app.use(cookieParser())
 
-app.use(express.static(path.join(__dirname, "../frontend/dist")))
-
 const PORT = config.PORT
 const MONGODB_URI = config.MONGODB_URI
 
 app.use('/api/auth', authRouter)
 app.use('/api/tasks', taskRouter)
 
-app.get("/*", (req, res) => {
-    res.sendFile(path.join(__dirname, "../frontend", "dist", "index.html"));
-})
+if (config.NODE_ENV === 'production'){
+    app.use(express.static(path.join(__dirname, "../frontend/dist")))
+
+    app.get("/*", (req, res) => {
+        res.sendFile(path.join(__dirname, "../frontend", "dist", "index.html"));
+}) 
+} else {
+    console.log("Development or Test mode: frontend not served from dist")
+}
 
 app.use(errorHandler)
 
