@@ -43,26 +43,34 @@ header button:hover {
   margin: 30px auto;
   max-width: 600px;
   width: 100%;
+  box-sizing: border-box;
+}
+
+#task-input form {
+  display: flex; /* Make form a flex container */
+  width: 100%; /* Ensure form takes full width of #task-input */
+  box-sizing: border-box;
 }
 
 #task-input input {
-  flex: 1;
+  flex: 1 1 auto; /* Input takes remaining space */
   padding: 14px 16px;
   border: none;
   border-radius: 12px 0 0 12px;
-  background: #fdfdfd; /* daha yumuşak beyaz */
+  background: #fdfdfd;
   font-size: 1rem;
   outline: none;
   color: #124982;
   box-shadow: 0 2px 6px rgba(0,0,0,0.1);
-  width: 498px;
+  min-width: 0; /* Prevent overflow */
 }
 
 #task-input button {
+  flex: 0 0 auto; /* Button maintains fixed size */
   padding: 14px 22px;
   border: none;
   border-radius: 0 12px 12px 0;
-  background: #242424; /* koyu gri, siyah yerine daha modern */
+  background: #242424;
   color: #f5f5f5;
   font-weight: 600;
   cursor: pointer;
@@ -75,6 +83,18 @@ header button:hover {
   background: #3a3a3a;
 }
 
+/* Responsive adjustments for smaller screens */
+@media (max-width: 480px) {
+  #task-input input {
+    padding: 10px 12px;
+    font-size: 0.9rem;
+  }
+
+  #task-input button {
+    padding: 10px 16px;
+    font-size: 0.9rem;
+  }
+}
 /* Task List */
 #tasks-section ul {
   list-style: none;
@@ -252,4 +272,36 @@ header button:hover {
 
 @keyframes spin {
   to { transform: rotate(360deg); }
+}
+
+#suggest-task {
+  margin: 20px 0;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#suggest-task span {
+  margin-right: 12px;
+}
+
+#suggest-task button {
+  padding: 8px 16px;
+  border-radius: 12px;
+  border: none;
+  background: #242424;
+  color: #fff;
+  min-width: 120px;
+  height: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+#suggest-task button:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
 }

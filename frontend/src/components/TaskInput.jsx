@@ -1,8 +1,10 @@
 import taskService from "../services/taskService"
 import { useState } from "react"
 
-const TaskInput = ({ handleTask, task, setTask, tasks, setTasks }) => {
+const TaskInput = ({ tasks, setTasks }) => {
     const [isGenerating, setIsGenerating] = useState(false)
+    const [task, setTask] = useState("")
+
     const getSuggestion = async () => {
         try {
             setIsGenerating(true)
@@ -17,24 +19,25 @@ const TaskInput = ({ handleTask, task, setTask, tasks, setTasks }) => {
             setIsGenerating(false)
         }
     }
+    
+    const handleTask = async (e) => {
+        e.preventDefault()
+        if(!task.trim()) return
+
+        try {
+            const newTask = await taskService.addTask({content: task})
+            setTasks([...tasks, newTask])
+            setTask('')
+        } catch (error) {
+            console.error(err)
+        }
+    }
 
     return (
         <>
-        <div id="suggest-task" style={{ margin: "20px 0", textAlign: "center", display: "flex", justifyContent: "center",alignItems: "center" }}>
-            <span style={{ marginRight: "12px" }}>Don't know what to do?</span>
-            <button style={{
-                padding: "8px 16px",
-                borderRadius: "12px",
-                border: "none",
-                background: "#242424",
-                color: "#fff",
-                cursor: isGenerating ? "not-allowed" : "pointer",
-                minWidth: "120px",
-                height: "40px",
-                display: "flex",
-                justifyContent: "center",
-                alignItems: "center"
-            }}
+        <div id="suggest-task">
+            <span>Don't know what to do?</span>
+            <button
             onClick={getSuggestion}
             disabled={isGenerating}
             >
