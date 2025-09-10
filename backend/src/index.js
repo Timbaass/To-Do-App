@@ -5,22 +5,26 @@ import { errorHandler } from './utils/middleware.js'
 import taskRouter from './route/tasks.route.js'
 import authRouter from './route/auth.route.js'
 import cookieParser from 'cookie-parser'
-import { fileURLToPath } from "url";
+import path from 'path'
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+const __dirname = path.resolve()
 
 const app = express()
 
 app.use(express.json())
 app.use(cookieParser())
-app.use(express.static(path.join(__dirname, "../frontend/dist")));
+
+app.use(express.static(path.join(__dirname, "../frontend/dist")))
 
 const PORT = config.PORT
 const MONGODB_URI = config.MONGODB_URI
 
 app.use('/api/auth', authRouter)
 app.use('/api/tasks', taskRouter)
+
+app.get("/*", (req, res) => {
+    res.sendFile(path.join(__dirname, "../frontend", "dist", "index.html"));
+})
 
 app.use(errorHandler)
 
